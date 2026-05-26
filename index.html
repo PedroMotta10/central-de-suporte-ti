@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Suporte TI</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- LOADER -->
+
+    <div id="loader">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="container">
+      <!-- SIDEBAR -->
+
+      <aside class="sidebar">
+        <h2>Central De Suporte</h2>
+
+        <nav>
+          <ul>
+            <li class="active">Monitoramento</li>
+            <li>Chamados</li>
+            <li>Máquinas</li>
+            <li>Impressoras</li>
+            <li id="abrir-config">Perfil do Analista</li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO -->
+
+      <main class="main-content">
+        <!-- TOPO -->
+
+        <header class="topbar">
+          <button id="btn-menu" class="btn-menu">☰</button>
+
+          <h1>Painel De Monitoramento</h1>
+
+          <p id="relogio"></p>
+
+          <p id="info-usuario"></p>
+
+          <button id="btn-tema" class="btn-tema">☀️ Tema claro</button>
+        </header>
+
+        <!-- CARDS -->
+
+        <section class="cards">
+          <div class="card">
+            <div class="card-header">
+              <h3>Chamados Abertos</h3>
+              <span>📋</span>
+            </div>
+
+            <p id="total-chamados">0</p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Críticos</h3>
+              <span>🚨</span>
+            </div>
+
+            <p id="chamados-criticos">0</p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Finalizados</h3>
+              <span>✅</span>
+            </div>
+
+            <p id="chamados-finalizados">0</p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Máquinas Online</h3>
+              <span>💻</span>
+            </div>
+
+            <p id="maquinas-online">28</p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Impressoras Offline</h3>
+              <span>🖨️</span>
+            </div>
+
+            <p id="impressoras-offline">2</p>
+          </div>
+        </section>
+
+        <!-- CHAMADOS -->
+
+        <section class="tickets-section">
+          <h2>Chamados Recentes</h2>
+
+          <!-- FILTROS -->
+
+          <div class="filters">
+            <input
+              type="text"
+              id="campo-busca"
+              placeholder="Buscar chamado..."
+            />
+
+            <select id="filtro-status">
+              <option value="Todos">Todos</option>
+              <option value="Aberto">Aberto</option>
+              <option value="Em andamento">Em andamento</option>
+              <option value="Finalizado">Finalizado</option>
+            </select>
+
+            <button id="btn-limpar-filtros" class="btn-limpar-filtros">
+              Limpar filtros
+            </button>
+          </div>
+
+          <!-- FORMULÁRIO -->
+
+          <form id="form-chamado" class="form-chamado">
+            <input type="text" id="usuario" placeholder="Usuário" required />
+
+            <input type="text" id="problema" placeholder="Problema" required />
+
+            <select id="status">
+              <option value="Aberto">Aberto</option>
+              <option value="Em andamento">Em andamento</option>
+              <option value="Finalizado">Finalizado</option>
+            </select>
+
+            <select id="prioridade">
+              <option value="Alta">Alta</option>
+              <option value="Média">Média</option>
+              <option value="Baixa">Baixa</option>
+            </select>
+
+            <button type="submit" id="btn-submit">Adicionar</button>
+          </form>
+
+          <!-- TABELA -->
+
+          <table>
+            <thead>
+              <tr>
+                <th>Usuário</th>
+                <th>Problema</th>
+                <th>Status</th>
+                <th>Prioridade</th>
+                <th>Data</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+
+            <tbody id="tabela-chamados"></tbody>
+          </table>
+        </section>
+
+        <!-- GRÁFICO -->
+
+        <section class="grafico-section">
+          <h2>Status dos Chamados</h2>
+
+          <canvas id="graficoChamados"></canvas>
+
+          <p id="estatistica-finalizados"></p>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODAL -->
+
+    <div id="modal-config" class="modal-config">
+      <div class="modal-content">
+        <h2>Perfil do Analista</h2>
+
+        <input type="text" id="nome-analista" placeholder="Nome do Analista" />
+
+        <input type="text" id="nome-empresa" placeholder="Nome da Empresa" />
+
+        <button id="salvar-config">Salvar Configurações</button>
+
+        <button id="fechar-config">Fechar</button>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+
+    <div id="toast" class="toast"></div>
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js"></script>
+  </body>
+</html>
