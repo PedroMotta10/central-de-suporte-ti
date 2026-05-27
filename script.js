@@ -580,7 +580,6 @@ function carregarConfiguracoes() {
 
   const nomeEmpresa =
     localStorage.getItem("nomeEmpresa");
-
   const infoUsuario =
     document.getElementById("info-usuario");
 
